@@ -50,3 +50,16 @@ mvn verify "-DargLine=-Djdk.net.unixdomain.tmpdir=target/tcp-fallback"
 Leave that directory absent: the JDK falls back to TCP for its internal selector
 pipe when Unix-domain socket binding is unavailable. This is a local workaround
 for affected Windows environments; the normal command is used on Linux CI.
+
+## Reading contract failures
+
+The schema requires non-empty string `id` and `title` fields plus a boolean
+`completed` field. It also sets `additionalProperties: false`: even an additive
+response field fails schema validation until the contract is intentionally updated.
+
+Schema checks establish response shape; lifecycle assertions establish behavior.
+The create/read/complete/delete test reads the task again after completion to
+verify that the update persisted, and checks 404 after deletion. Preserve both
+types of assertion when adapting the example.
+
+See [failure diagnosis](docs/troubleshooting.md) for a focused rerun.
